@@ -1,0 +1,2 @@
+Version control means tracking changes in my work
+so I can safely update, restore, and collaborate without losing progress.
