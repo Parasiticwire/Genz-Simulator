@@ -1,2 +1,9 @@
 Version control means tracking changes in my work
 so I can safely update, restore, and collaborate without losing progress.
+
+Version control, also known as source control, is a system that tracks and manages 
+changes to files over time. It is an essential tool in software development, 
+enabling teams to collaborate effectively, maintain a history of changes, 
+and ensure code integrity. By using version control, developers can work on the same project 
+simultaneously without conflicts, revert to previous versions, and experiment with new features
+ in isolated environments.
