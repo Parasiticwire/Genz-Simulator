@@ -73,18 +73,20 @@ default_roasts = [
 ]
 
 def GetResponse(user_input, user):
-    user_input = user_input.lower()
+    # normalize input
+    user_input = user_input.lower().strip().replace("!", "").replace("?", "").replace(".", "").replace(",", "")
 
     # 10% personalized roast
     if random.randint(1, 10) == 5:
         return f"{user['name']}, even your keyboard's tired of your nonsense 💀"
 
-    # fuzzy matching (small but powerful change)
+    # fuzzy-like matching
     for key in responses_roast:
         if key in user_input:
             return responses_roast[key]
 
     return random.choice(default_roasts)
+
 
 def EndChat():
     print("Finally, some peace. Go do something productive... or not 💀")
