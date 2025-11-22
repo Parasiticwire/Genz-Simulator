@@ -74,10 +74,17 @@ default_roasts = [
 
 def GetResponse(user_input, user):
     user_input = user_input.lower()
-    # 10% chance of personalized roast
+
+    # 10% personalized roast
     if random.randint(1, 10) == 5:
         return f"{user['name']}, even your keyboard's tired of your nonsense 💀"
-    return responses_roast.get(user_input, random.choice(default_roasts))
+
+    # fuzzy matching (small but powerful change)
+    for key in responses_roast:
+        if key in user_input:
+            return responses_roast[key]
+
+    return random.choice(default_roasts)
 
 def EndChat():
     print("Finally, some peace. Go do something productive... or not 💀")
